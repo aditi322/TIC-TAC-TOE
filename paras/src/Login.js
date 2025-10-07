@@ -62,7 +62,12 @@ const Login = () => {
   };
 
   return (
-    <div className="login-container">
+    <div style={{position: 'relative', width: '100%', maxWidth: '1200px'}}>
+      {/* decorative background blobs */}
+      <div className="bg-blob blob-1" aria-hidden="true"></div>
+      <div className="bg-blob blob-2" aria-hidden="true"></div>
+
+      <div className="login-container">
       <h2>Login</h2>
       {submitted && <p className="success-msg">Login successful! Redirecting...</p>}
       <form onSubmit={handleSubmit} className="login-form">
@@ -99,6 +104,7 @@ const Login = () => {
         Don't have an account?{" "}
         <Link to="/signup" className="redirect-link">Sign Up</Link>
       </p>
+      </div>
     </div>
   );
 };

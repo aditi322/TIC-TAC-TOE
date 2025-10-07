@@ -6,26 +6,31 @@
 
 body {
   font-family: 'Poppins', sans-serif;
-  background: linear-gradient(120deg, #f0f4f8, #d9e2ec);
+  min-height: 100vh;
+  margin: 0;
+  color: #333;
   display: flex;
   justify-content: center;
   align-items: center;
-  height: 100vh;
-  margin: 0;
-  color: #333;
+  background: linear-gradient(120deg, #e6f0ff 0%, #f7f9fc 35%, #fdf6ff 100%);
+  overflow: hidden;
 }
 
 .login-container {
-  background-color: #ffffff;
+  /* glassmorphism effect */
+  background: rgba(255, 255, 255, 0.55);
+  backdrop-filter: blur(8px) saturate(120%);
+  -webkit-backdrop-filter: blur(8px) saturate(120%);
   padding: 40px;
-  border-radius: 15px;
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+  border-radius: 16px;
+  box-shadow: 0 12px 30px rgba(16, 24, 40, 0.12);
+  border: 1px solid rgba(255,255,255,0.6);
   width: 100%;
-  max-width: 400px;
+  max-width: 420px;
   text-align: center;
-  transition: transform 0.3s ease-in-out, box-shadow 0.3s ease-in-out;
-  position: relative; /* Changed from absolute */
-  top:15%;
+  transition: transform 0.35s ease-in-out, box-shadow 0.35s ease-in-out;
+  position: relative;
+  z-index: 5;
 }
 
 .login-container:hover {
@@ -148,6 +153,40 @@ body {
   animation: fadeIn 0.6s ease;
 }
 
+/* Decorative background blobs */
+.bg-blob {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(60px);
+  opacity: 0.7;
+  transform: translate3d(0,0,0);
+  will-change: transform, opacity;
+}
+
+.blob-1 {
+  width: 420px;
+  height: 420px;
+  background: radial-gradient(circle at 30% 30%, #ffd6e8 0%, #ffb3d6 30%, rgba(255,183,214,0.6) 60%, transparent 100%);
+  left: -120px;
+  top: -120px;
+  animation: floatSlow 8s ease-in-out infinite;
+}
+
+.blob-2 {
+  width: 320px;
+  height: 320px;
+  background: radial-gradient(circle at 70% 70%, #cfe8ff 0%, #9fd4ff 35%, rgba(159,212,255,0.58) 60%, transparent 100%);
+  right: -100px;
+  bottom: -100px;
+  animation: floatSlow 10s ease-in-out infinite reverse;
+}
+
+@keyframes floatSlow {
+  0% { transform: translateY(0) translateX(0); }
+  50% { transform: translateY(-18px) translateX(6px); }
+  100% { transform: translateY(0) translateX(0); }
+}
+
 @media (max-width: 600px) {
   .login-container {
     padding: 30px;
@@ -156,5 +195,8 @@ body {
 
   .login-btn {
     padding: 12px;
+  }
+  .blob-1, .blob-2 {
+    display: none;
   }
 }

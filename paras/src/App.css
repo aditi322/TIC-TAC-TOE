@@ -1,19 +1,43 @@
 /* App.css */
-body {
-  font-family: 'Arial', sans-serif; /* Use a modern font */
-  background-color: #f0f4f8; /* Soft background color for contrast */
-  color: #333; /* Dark text for readability */
-  margin: 0;
-  padding: 0;
-}
-
 .app {
   text-align: center;
   background-color: white;
-  color: black;
+  background-image: url('/img.png');
+  background-size: cover;
+  background-position: center center;
+  background-repeat: no-repeat;
+  background-attachment: fixed; /* keep image fixed while content scrolls */
+  position: relative;
+  color: #000000; /* force black text on home page */
   min-height: 100vh;
   font-family: Arial, sans-serif;
   transition: background-color 0.3s, color 0.3s;
+}
+
+/* darken/lighten overlay for readability */
+.app::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  /* darker overlay so image is more visible but content remains readable */
+  background: linear-gradient(rgba(0,0,0,0.28), rgba(0,0,0,0.36));
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* Ensure children sit above the overlay */
+.app > * {
+  position: relative;
+  z-index: 2;
+}
+
+/* Ensure common elements inherit black color and links look readable */
+.app, .app .title, .app .navbar-title, .app .nav-link, .app p, .app h1, .app h2, .app h3, .app li, .app .cell {
+  color: #000000 !important;
+}
+
+.app a {
+  color: #0b57d0; /* blue links on top of black text */
 }
 
 .header {
@@ -22,7 +46,7 @@ body {
   justify-content: space-between;
   align-items: center;
   padding: 40px 20px; /* Adjusted padding for better spacing */
-  background: rgb(204, 171, 234); /* Gradient background */ 
+  background: rgba(255,255,255,0.16); /* make header slightly translucent so hero shows through */
   box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
   border-radius: 8px; /* Rounded corners for a softer look */
 }
